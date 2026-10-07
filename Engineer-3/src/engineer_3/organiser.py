@@ -1,10 +1,13 @@
 import asyncio
+import logging
 import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from engineer_3.report import Report
 from engineer_3.scanner import ScannedFile
+
+logger = logging.getLogger(__name__)
 
 
 class FileOrganiser:
@@ -53,5 +56,8 @@ class FileOrganiser:
         for file, result in zip(files, results, strict=True):
             if isinstance(result, BaseException):
                 report.record_failed(file.path, str(result))
+                logger.error("Failed %s: %s", file.path, result)
             else:
                 report.record_moved(file.category)
+                prefix = "[dry-run] " if self.dry_run else ""
+                logger.info("%s%s -> %s", prefix, file.path, result)

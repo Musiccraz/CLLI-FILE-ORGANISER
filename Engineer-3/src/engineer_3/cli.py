@@ -3,6 +3,7 @@ import asyncio
 import sys
 from pathlib import Path
 
+from engineer_3.logging_config import setup_logging
 from engineer_3.organiser import FileOrganiser
 from engineer_3.report import Report
 from engineer_3.scanner import FileScanner
@@ -60,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.source.is_dir():
         print(f"Error: {args.source} is not a directory", file=sys.stderr)
         return 1
+    log_path = setup_logging()
     report = asyncio.run(run(args))
     print(report.summary())
+    print(f"Log written to: {log_path}")
     return 0 if report.failed == 0 else 2
