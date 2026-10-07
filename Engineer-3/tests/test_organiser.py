@@ -2,6 +2,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+
 from engineer_3.organiser import FileOrganiser
 from engineer_3.report import Report
 from engineer_3.scanner import ScannedFile

@@ -3,6 +3,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+
 from engineer_3.cli import main
 from engineer_3.logging_config import LOG_PATH_ENV, get_log_path
 
